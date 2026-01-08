@@ -1,0 +1,96 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import axios from 'axios';
+import { CheckCircle2, MapPin } from 'lucide-react';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
+const Home = () => {
+  const [profiles, setProfiles] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProfiles = async () => {
+      try {
+        const res = await axios.get(`${BACKEND_URL}/api/profiles`);
+        setProfiles(res.data);
+      } catch (err) {
+        console.error('Error fetching profiles:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProfiles();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="container mx-auto px-4 py-12" data-testid="home-loading">
+        <div className="text-center text-slate-400">Yükleniyor...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-12" data-testid="home-page">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+          Profilleri Keşfedin
+        </h1>
+        <p className="text-slate-400 text-lg">Güvenilir ve doğrulanmış profiller</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {profiles.map((profile) => (
+          <Link
+            key={profile.id}
+            to={`/profil/${profile.slug}`}
+            className="group block"
+            data-testid={`profile-card-${profile.slug}`}
+          >
+            <div className="glass-card overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:-translate-y-1">
+              <div className="aspect-[3/4] relative overflow-hidden">
+                <img
+                  src={profile.cover_image}
+                  alt={profile.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                {profile.verified && (
+                  <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
+                    <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                    <span className="text-xs text-white font-medium">Onaylı</span>
+                  </div>
+                )}
+              </div>
+              
+              <div className="p-4">
+                <h3 className="text-xl font-semibold mb-2 flex items-center gap-2" data-testid={`profile-name-${profile.slug}`}>
+                  {profile.name}
+                </h3>
+                
+                <div className="flex items-center gap-1 text-slate-400 text-sm mb-3">
+                  <MapPin className="w-4 h-4" />
+                  <span>{profile.location}</span>
+                </div>
+                
+                <div className="flex flex-wrap gap-2">
+                  {profile.tags.slice(0, 3).map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Home;
