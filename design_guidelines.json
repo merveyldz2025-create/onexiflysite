@@ -1,0 +1,183 @@
+{
+  "brand_identity": {
+    "name": "OneXifly",
+    "archetype": "Electric & Neon",
+    "vibe": "Modern, Trustworthy, Vibrant, Exclusive",
+    "logo_concept": "Blue box with 'OX' + 'OneXifly' text",
+    "primary_audience": "Adult content creators, Influencers, Fans"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Outfit, sans-serif",
+      "weights": ["600", "700"],
+      "usage": "Page titles, Section headers, Profile names"
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Bio text, Comments, Admin tables"
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "IDs, Code snippets, Technical data"
+    }
+  },
+  "colors": {
+    "mode": "dark",
+    "palette": {
+      "background": {
+        "default": "#030014",
+        "paper": "#0F0E17",
+        "subtle": "#1E1B2E"
+      },
+      "primary": {
+        "main": "#7C3AED",
+        "light": "#A78BFA",
+        "dark": "#5B21B6",
+        "contrast": "#FFFFFF"
+      },
+      "secondary": {
+        "main": "#0EA5E9",
+        "light": "#38BDF8",
+        "dark": "#0284C7",
+        "contrast": "#FFFFFF"
+      },
+      "text": {
+        "primary": "#F8FAFC",
+        "secondary": "#94A3B8",
+        "muted": "#64748B"
+      },
+      "status": {
+        "success": "#10B981",
+        "error": "#EF4444",
+        "warning": "#F59E0B",
+        "info": "#3B82F6"
+      },
+      "gradients": {
+        "brand": "linear-gradient(135deg, #7C3AED 0%, #0EA5E9 100%)",
+        "glass": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)"
+      }
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "card": "bg-white/5 backdrop-blur-md border border-white/10 shadow-xl",
+      "overlay": "bg-black/60 backdrop-blur-sm"
+    },
+    "borders": {
+      "default": "border-white/10",
+      "active": "border-primary/50",
+      "glow": "ring-2 ring-primary/20"
+    },
+    "shadows": {
+      "card": "0 8px 32px 0 rgba(0, 0, 0, 0.36)",
+      "glow": "0 0 20px rgba(124, 58, 237, 0.3)"
+    },
+    "radius": {
+      "card": "rounded-xl",
+      "button": "rounded-full",
+      "input": "rounded-lg"
+    }
+  },
+  "layout_strategies": {
+    "home_grid": {
+      "type": "Bento Grid / Masonry",
+      "columns": "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+      "gap": "gap-6",
+      "card_aspect": "aspect-[3/4] or aspect-auto"
+    },
+    "profile_detail": {
+      "structure": "Social Media Style",
+      "header_height": "h-48 md:h-64",
+      "avatar_size": "w-32 h-32",
+      "content_width": "max-w-5xl mx-auto"
+    },
+    "admin_dashboard": {
+      "type": "Sidebar + Content Area",
+      "grid": "grid-cols-12 gap-6"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-gradient-to-r from-violet-600 to-blue-500 hover:from-violet-500 hover:to-blue-400 text-white shadow-lg hover:shadow-violet-500/25 transition-all duration-300",
+      "secondary": "bg-white/10 hover:bg-white/20 text-white border border-white/10 backdrop-blur-sm",
+      "ghost": "hover:bg-white/5 text-slate-300 hover:text-white"
+    },
+    "cards": {
+      "profile": "group relative overflow-hidden rounded-xl bg-card border border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-glow",
+      "stat": "p-6 rounded-xl bg-card/50 border border-border/50"
+    },
+    "inputs": {
+      "default": "bg-background/50 border-input focus:border-primary focus:ring-primary/20"
+    },
+    "badges": {
+      "verified": "text-blue-400 fill-blue-400",
+      "tag": "px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20"
+    }
+  },
+  "image_assets": {
+    "profiles": [
+      {
+        "url": "https://images.unsplash.com/photo-1589220286904-3dcef62c68ee?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "female_portrait",
+        "alt": "Professional female portrait"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1575299833801-85ce40813bac?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "male_portrait",
+        "alt": "Professional male portrait"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1586710743864-260430279452?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "female_portrait_2",
+        "alt": "Casual female portrait"
+      },
+      {
+        "url": "https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg",
+        "category": "male_portrait_2",
+        "alt": "Business male portrait"
+      }
+    ],
+    "backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1762716514222-996318bb41a7?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "hero_bg",
+        "alt": "Abstract purple space background"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1761063198799-9d2a44cca2da?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "card_bg",
+        "alt": "Vibrant fluid gradient"
+      }
+    ]
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover_lift": "hover:-translate-y-1",
+    "page_enter": "animate-in fade-in slide-in-from-bottom-4 duration-500"
+  },
+  "accessibility": {
+    "contrast_check": "Ensure text on gradient backgrounds has text-shadow or sufficient contrast",
+    "focus_states": "Visible focus rings on all interactive elements",
+    "aria_labels": "Required for all icon-only buttons"
+  },
+  "instructions_to_main_agent": [
+    "Implement a 'Dark Mode First' approach. The default theme should be dark.",
+    "Use the 'Outfit' font for all headings to give a modern, tech feel.",
+    "For the Profile Detail page, ensure the 'Verified' badge is prominent next to the name.",
+    "The 'Paid Media' section must be blurred or locked with a clear CTA.",
+    "Use 'Sonner' for all toast notifications.",
+    "Ensure the Admin Panel is hidden from the main navigation and only accessible via /admin/login.",
+    "Use the provided image URLs for dummy data seeding.",
+    "Do not use 'Inter' for headings. Use 'Outfit'.",
+    "For the 'About' page, use a clean layout with the abstract background as a subtle overlay."
+  ],
+  "universal_guidelines": [
+    "Do not use generic centered layouts.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "All interactive elements MUST include a data-testid attribute."
+  ]
+}
