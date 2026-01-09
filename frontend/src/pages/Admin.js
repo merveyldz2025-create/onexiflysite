@@ -565,14 +565,22 @@ const Admin = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2">Kapak Görseli URL *</label>
-                <input
-                  type="url"
-                  value={profileForm.cover_image}
-                  onChange={(e) => setProfileForm({ ...profileForm, cover_image: e.target.value })}
-                  className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg"
-                  required
-                />
+                <label className="block text-sm font-medium mb-2">Kapak Görseli *</label>
+                {profileForm.cover_image && (
+                  <div className="mb-2">
+                    <img src={profileForm.cover_image} alt="Preview" className="w-32 h-32 object-cover rounded-lg" />
+                  </div>
+                )}
+                <label className="flex items-center justify-center px-4 py-3 bg-primary/20 hover:bg-primary/30 rounded-lg cursor-pointer">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleFileUpload(e.target.files[0], 'cover')}
+                    className="hidden"
+                    disabled={uploading}
+                  />
+                  <span>{uploading ? 'Yükleniyor...' : profileForm.cover_image ? 'Başka Görsel Seç' : 'Görsel Seç'}</span>
+                </label>
               </div>
               <div>
                 <label className="block text-sm font-medium mb-2">Biyografi *</label>
