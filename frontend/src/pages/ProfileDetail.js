@@ -80,20 +80,24 @@ const ProfileDetail = () => {
   return (
     <div className="container mx-auto px-4 py-12 max-w-5xl" data-testid="profile-detail-page">
       {/* Profile Card */}
-      <div className="glass-card p-6 mb-8">
+      <div className="glass-card p-6 mb-8 animate-fadeIn relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-400\"></div>
         <div className="flex flex-col md:flex-row gap-6">
-          <img
-            src={profile.cover_image}
-            alt={profile.name}
-            className="w-32 h-32 rounded-full object-cover border-4 border-white/10 shadow-xl"
-            data-testid="profile-avatar"
-          />
+          <div className="relative mx-auto md:mx-0">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 to-blue-500 opacity-20 blur-2xl animate-pulse\"></div>
+            <img
+              src={profile.cover_image}
+              alt={profile.name}
+              className="relative w-32 h-32 rounded-full object-cover border-4 border-white/10 shadow-2xl hover:scale-105 transition-transform duration-300"
+              data-testid="profile-avatar"
+            />
+          </div>
           
           <div className="flex-1">
             <div className="flex flex-col md:flex-row md:items-center gap-2 mb-2">
-              <h1 className="text-3xl font-bold" data-testid="profile-name">{profile.name}</h1>
+              <h1 className="text-3xl font-bold gradient-text" data-testid="profile-name">{profile.name}</h1>
               {profile.verified && (
-                <div className="flex items-center gap-1 px-3 py-1 bg-blue-500/20 rounded-full border border-blue-400/30" data-testid="verified-badge">
+                <div className="flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-blue-500/20 to-cyan-400/20 rounded-full border border-blue-400/30 backdrop-blur-sm w-fit animate-scaleIn" data-testid="verified-badge">
                   <CheckCircle2 className="w-4 h-4 text-blue-400 fill-blue-400" />
                   <span className="text-sm font-medium text-blue-400">Kimlik Onaylı</span>
                 </div>
@@ -109,14 +113,18 @@ const ProfileDetail = () => {
               {profile.tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20"
+                  className="px-3 py-1 rounded-full text-sm font-medium bg-gradient-to-r from-primary/10 to-secondary/10 text-primary border border-primary/20 backdrop-blur-sm hover:scale-105 transition-transform cursor-default"
+                  style={{ animationDelay: `${idx * 100}ms` }}
                 >
                   {tag}
                 </span>
               ))}
             </div>
             
-            <p className="text-slate-300 leading-relaxed" data-testid="profile-bio">{profile.bio}</p>
+            <div className="relative">
+              <p className="text-slate-300 leading-relaxed" data-testid="profile-bio">{profile.bio}</p>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-violet-500/5 to-transparent pointer-events-none\"></div>
+            </div>
           </div>
         </div>
       </div>
