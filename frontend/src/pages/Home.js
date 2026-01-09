@@ -84,7 +84,7 @@ const Home = () => {
                 {profile.verified && (
                   <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                    <span className="text-xs text-white font-medium">Onaylı</span>
+                    <span className="text-xs text-white font-medium">Kimlik Onaylı</span>
                   </div>
                 )}
               </div>
