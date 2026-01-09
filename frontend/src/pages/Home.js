@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { CheckCircle2, MapPin } from 'lucide-react';
+import { CheckCircle2, MapPin, Search } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const Home = () => {
   const [profiles, setProfiles] = useState([]);
+  const [filteredProfiles, setFilteredProfiles] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -14,6 +16,7 @@ const Home = () => {
       try {
         const res = await axios.get(`${BACKEND_URL}/api/profiles`);
         setProfiles(res.data);
+        setFilteredProfiles(res.data);
       } catch (err) {
         console.error('Error fetching profiles:', err);
       } finally {
@@ -22,6 +25,13 @@ const Home = () => {
     };
     fetchProfiles();
   }, []);
+
+  useEffect(() => {
+    const filtered = profiles.filter(profile => 
+      profile.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+    setFilteredProfiles(filtered);
+  }, [searchTerm, profiles]);
 
   if (loading) {
     return (
