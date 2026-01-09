@@ -74,6 +74,55 @@ const Admin = () => {
     }
   };
 
+  const handleFileUpload = async (file, type) => {
+    if (!file) return;
+    
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      const res = await axios.post(`${BACKEND_URL}/api/admin/upload`, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${getToken()}`
+        }
+      });
+      
+      const imageUrl = `${BACKEND_URL}${res.data.url}`;
+      
+      if (type === 'cover') {
+        setProfileForm({ ...profileForm, cover_image: imageUrl });
+      } else if (type === 'gallery' && selectedProfile) {
+        await handleAddGallery(imageUrl);
+      }
+      
+      toast.success('Görsel yüklendi');
+    } catch (err) {
+      toast.error('Görsel yüklenemedi');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleAddGallery = async (imageUrl) => {
+    if (!selectedProfile) return;
+    try {
+      await axios.post(`${BACKEND_URL}/api/admin/profiles/${selectedProfile.id}/gallery`, {
+        url: imageUrl || galleryForm.url,
+        active: true,
+        order: selectedProfile.gallery?.length || 0
+      }, getAuthHeader());
+      toast.success('Fotoğraf eklendi');
+      setGalleryForm({ url: '' });
+      fetchProfiles();
+      const updated = profiles.find(p => p.id === selectedProfile.id);
+      setSelectedProfile(updated);
+    } catch (err) {
+      toast.error('Fotoğraf eklenemedi');
+    }
+  };
+
   const handleUpdateProfile = async (profileId, updates) => {
     try {
       await axios.put(`${BACKEND_URL}/api/admin/profiles/${profileId}`, updates, getAuthHeader());
