@@ -32,6 +32,9 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 security = HTTPBearer()
 
+# Mount uploads directory
+app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
+
 JWT_SECRET = os.environ.get('JWT_SECRET', 'onexifly-secret-key-2025')
 JWT_ALGORITHM = 'HS256'
 
