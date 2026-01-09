@@ -162,6 +162,23 @@ async def admin_login(request: LoginRequest):
     return LoginResponse(token=token, username=request.username)
 
 # Admin protected routes
+@api_router.post("/admin/upload")
+async def upload_file(file: UploadFile = File(...), username: str = Depends(verify_token)):
+    try:
+        # Generate unique filename
+        file_extension = file.filename.split('.')[-1]
+        unique_filename = f"{uuid.uuid4()}.{file_extension}"
+        file_path = UPLOAD_DIR / unique_filename
+        
+        # Save file
+        with open(file_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        # Return URL
+        return {"url": f"/uploads/{unique_filename}"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.get("/admin/profiles", response_model=List[Profile])
 async def admin_get_profiles(username: str = Depends(verify_token)):
     profiles = await db.profiles.find({}, {"_id": 0}).to_list(1000)
