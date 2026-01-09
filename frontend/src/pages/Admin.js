@@ -125,12 +125,20 @@ const Admin = () => {
 
   const handleUpdateProfile = async (profileId, updates) => {
     try {
-      await axios.put(`${BACKEND_URL}/api/admin/profiles/${profileId}`, updates, getAuthHeader());
+      // Get current profile to preserve unchanged fields
+      const currentProfile = profiles.find(p => p.id === profileId);
+      
+      // Only send updates, preserve existing data
+      const updateData = {
+        ...updates
+      };
+      
+      await axios.put(`${BACKEND_URL}/api/admin/profiles/${profileId}`, updateData, getAuthHeader());
       toast.success('Profil güncellendi');
       fetchProfiles();
       if (selectedProfile?.id === profileId) {
         const updated = profiles.find(p => p.id === profileId);
-        setSelectedProfile({ ...updated, ...updates });
+        setSelectedProfile({ ...currentProfile, ...updates });
       }
     } catch (err) {
       toast.error('Güncelleme başarısız');
