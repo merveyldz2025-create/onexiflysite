@@ -441,19 +441,18 @@ const Admin = () => {
                           </div>
                         ))}
                       </div>
-                      <form onSubmit={handleAddGallery} className="flex gap-2">
-                        <input
-                          type="url"
-                          placeholder="Fotoğraf URL"
-                          value={galleryForm.url}
-                          onChange={(e) => setGalleryForm({ url: e.target.value })}
-                          className="flex-1 px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-sm"
-                          required
-                        />
-                        <button type="submit" className="px-3 py-2 bg-primary/20 hover:bg-primary/30 rounded-lg">
-                          <Plus className="w-4 h-4" />
-                        </button>
-                      </form>
+                      <div className="space-y-2">
+                        <label className="flex items-center justify-center px-3 py-2 bg-primary/20 hover:bg-primary/30 rounded-lg cursor-pointer">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => handleFileUpload(e.target.files[0], 'gallery')}
+                            className="hidden"
+                            disabled={uploading}
+                          />
+                          <span className="text-sm">{uploading ? 'Yükleniyor...' : 'Dosya Seç'}</span>
+                        </label>
+                      </div>
                     </div>
 
                     {/* Comments */}
