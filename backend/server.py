@@ -205,6 +205,7 @@ async def admin_update_profile(profile_id: str, update: ProfileUpdate, username:
     if not profile:
         raise HTTPException(status_code=404, detail="Profil bulunamadı")
     
+    # Only update fields that are not None
     update_dict = {k: v for k, v in update.model_dump().items() if v is not None}
     
     if update_dict:
