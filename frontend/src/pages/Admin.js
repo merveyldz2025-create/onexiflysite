@@ -16,6 +16,7 @@ const Admin = () => {
   const [contactLinkForm, setContactLinkForm] = useState({ title: '', url: '' });
   const [galleryForm, setGalleryForm] = useState({ url: '' });
   const [commentForm, setCommentForm] = useState({ name: '', rating: 5, text: '' });
+  const [uploading, setUploading] = useState(false);
   const navigate = useNavigate();
 
   const getToken = () => localStorage.getItem('admin_token');
