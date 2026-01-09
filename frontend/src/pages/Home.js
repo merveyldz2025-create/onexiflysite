@@ -105,7 +105,7 @@ const Home = () => {
                   />
                   {profile.verified && (
                     <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full px-2 py-1 flex items-center gap-1 border border-white/20 shadow-lg animate-fadeIn whitespace-nowrap">
-                      <CheckCircle2 className="w-3 h-3 text-white fill-white" />
+                      <CheckCircle2 className="w-4 h-4 text-white" style={{ fill: 'white' }} />
                       <span className="text-[10px] font-semibold text-white">Kimlik Onaylı</span>
                     </div>
                   )}
