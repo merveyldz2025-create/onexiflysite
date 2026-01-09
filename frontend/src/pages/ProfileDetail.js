@@ -132,8 +132,8 @@ const ProfileDetail = () => {
       {/* Contact Links */}
       {profile.contact_links && profile.contact_links.length > 0 && (
         <div className="glass-card p-6 mb-8 animate-fadeInUp" data-testid="contact-section" style={{ animationDelay: '200ms' }}>
-          <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2\">
-            <span className=\"bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent\">İletişim</span>
+          <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
+            <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">İletişim</span>
           </h2>
           <div className=\"grid grid-cols-1 sm:grid-cols-2 gap-4\">
             {profile.contact_links.map((link, idx) => {
