@@ -104,8 +104,9 @@ const Home = () => {
                     className="relative w-full h-full object-cover rounded-full border-2 border-white/10 group-hover:border-primary/50 group-hover:scale-105 transition-all duration-500 shadow-xl"
                   />
                   {profile.verified && (
-                    <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center border-2 border-background shadow-lg animate-fadeIn">
-                      <CheckCircle2 className="w-4 h-4 text-white fill-white" />
+                    <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full px-2 py-1 flex items-center gap-1 border border-white/20 shadow-lg animate-fadeIn whitespace-nowrap">
+                      <CheckCircle2 className="w-3 h-3 text-white fill-white" />
+                      <span className="text-[10px] font-semibold text-white">Kimlik Onaylı</span>
                     </div>
                   )}
                 </div>
