@@ -47,11 +47,26 @@ const Home = () => {
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
           Profilleri Keşfedin
         </h1>
-        <p className="text-slate-400 text-lg">Güvenilir ve doğrulanmış profiller</p>
+        <p className="text-slate-400 text-lg mb-6">Güvenilir ve doğrulanmış profiller</p>
+        
+        {/* Search Bar */}
+        <div className="max-w-md mx-auto">
+          <div className="relative">
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <input
+              type="text"
+              placeholder="İsim ile ara..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-full focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-white placeholder-slate-400"
+              data-testid="search-input"
+            />
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {profiles.map((profile) => (
+        {filteredProfiles.map((profile) => (
           <Link
             key={profile.id}
             to={`/profil/${profile.slug}`}
