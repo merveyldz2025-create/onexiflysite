@@ -90,12 +90,12 @@ const ProfileDetail = () => {
           />
           
           <div className="flex-1">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-col md:flex-row md:items-center gap-2 mb-2">
               <h1 className="text-3xl font-bold" data-testid="profile-name">{profile.name}</h1>
               {profile.verified && (
-                <div className="flex items-center gap-1 text-blue-400" data-testid="verified-badge">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <span className="text-sm font-medium">Kimlik Onaylı</span>
+                <div className="flex items-center gap-1 px-3 py-1 bg-blue-500/20 rounded-full border border-blue-400/30" data-testid="verified-badge">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 fill-blue-400" />
+                  <span className="text-sm font-medium text-blue-400">Kimlik Onaylı</span>
                 </div>
               )}
             </div>
