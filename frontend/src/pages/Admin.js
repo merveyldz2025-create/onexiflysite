@@ -173,7 +173,7 @@ const Admin = () => {
     }
   };
 
-  const handleAddGallery = async (e) => {
+  const handleAddGalleryOld = async (e) => {
     e.preventDefault();
     if (!selectedProfile) return;
     try {
@@ -184,8 +184,8 @@ const Admin = () => {
       }, getAuthHeader());
       toast.success('Fotoğraf eklendi');
       setGalleryForm({ url: '' });
-      fetchProfiles();
-      const updated = profiles.find(p => p.id === selectedProfile.id);
+      await fetchProfiles();
+      const updated = (await axios.get(`${BACKEND_URL}/api/admin/profiles`, getAuthHeader())).data.find(p => p.id === selectedProfile.id);
       setSelectedProfile(updated);
     } catch (err) {
       toast.error('Fotoğraf eklenemedi');
@@ -197,8 +197,8 @@ const Admin = () => {
     try {
       await axios.delete(`${BACKEND_URL}/api/admin/profiles/${selectedProfile.id}/gallery/${index}`, getAuthHeader());
       toast.success('Fotoğraf silindi');
-      fetchProfiles();
-      const updated = profiles.find(p => p.id === selectedProfile.id);
+      await fetchProfiles();
+      const updated = (await axios.get(`${BACKEND_URL}/api/admin/profiles`, getAuthHeader())).data.find(p => p.id === selectedProfile.id);
       setSelectedProfile(updated);
     } catch (err) {
       toast.error('Fotoğraf silinemedi');
