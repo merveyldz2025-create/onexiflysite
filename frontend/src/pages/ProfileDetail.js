@@ -148,19 +148,23 @@ const ProfileDetail = () => {
           <h2 className="text-2xl font-semibold mb-4">Fotoğraflar</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {profile.gallery.filter(img => img.active).map((img, idx) => (
-              <div
+              <button
                 key={idx}
-                className="aspect-square overflow-hidden rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
-                onClick={() => setLightboxImage(img.url)}
+                className="aspect-square overflow-hidden rounded-lg cursor-pointer hover:opacity-80 transition-opacity border-2 border-transparent hover:border-primary/50"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxImage(img.url);
+                }}
                 data-testid={`gallery-image-${idx}`}
               >
                 <img
                   src={img.url}
                   alt={`Gallery ${idx + 1}`}
                   loading="lazy"
-                  className="w-full h-full object-cover max-h-[120px]"
+                  className="w-full h-full object-cover"
+                  style={{ maxHeight: '120px' }}
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>
