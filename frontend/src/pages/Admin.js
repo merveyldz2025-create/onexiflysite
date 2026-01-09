@@ -152,8 +152,8 @@ const Admin = () => {
       await axios.post(`${BACKEND_URL}/api/admin/profiles/${selectedProfile.id}/contact-links`, contactLinkForm, getAuthHeader());
       toast.success('İletişim linki eklendi');
       setContactLinkForm({ title: '', url: '' });
-      fetchProfiles();
-      const updated = profiles.find(p => p.id === selectedProfile.id);
+      await fetchProfiles();
+      const updated = (await axios.get(`${BACKEND_URL}/api/admin/profiles`, getAuthHeader())).data.find(p => p.id === selectedProfile.id);
       setSelectedProfile(updated);
     } catch (err) {
       toast.error('Link eklenemedi');
@@ -165,8 +165,8 @@ const Admin = () => {
     try {
       await axios.delete(`${BACKEND_URL}/api/admin/profiles/${selectedProfile.id}/contact-links/${index}`, getAuthHeader());
       toast.success('İletişim linki silindi');
-      fetchProfiles();
-      const updated = profiles.find(p => p.id === selectedProfile.id);
+      await fetchProfiles();
+      const updated = (await axios.get(`${BACKEND_URL}/api/admin/profiles`, getAuthHeader())).data.find(p => p.id === selectedProfile.id);
       setSelectedProfile(updated);
     } catch (err) {
       toast.error('Link silinemedi');
